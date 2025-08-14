@@ -1,0 +1,30 @@
+[package]
+name = "komo-do"
+version = "0.1.0"
+authors = ["TeenCoder159 <no1umang@gmail.com>"]
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+cocoa = "0.26.0"
+dioxus = { version = "0.6.0", features = [] }
+tokio = "1.47.1"
+
+[features]
+default = ["desktop"]
+web = ["dioxus/web"]
+desktop = ["dioxus/desktop"]
+mobile = ["dioxus/mobile"]
+
+[profile]
+
+[profile.wasm-dev]
+inherits = "dev"
+opt-level = 1
+
+[profile.server-dev]
+inherits = "dev"
+
+[profile.android-dev]
+inherits = "dev"
