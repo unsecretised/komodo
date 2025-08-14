@@ -19,3 +19,10 @@ script = []
 # Javascript code file
 # serve: [dev-server] only
 script = []
+
+[bundle]
+identifier = "com.umangsurana.com"
+publisher = "Umang Surana"
+icon = ["assets/icon.icns"]
+
+
