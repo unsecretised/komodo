@@ -1,4 +1,5 @@
 use std::time::{Duration, Instant};
+use std::io::Cursor;
 
 use dioxus::desktop::tao::platform::macos::WindowExtMacOS;
 use dioxus::desktop::tao::{
@@ -12,8 +13,6 @@ use dioxus::desktop::{use_tray_menu_event_handler, Config};
 use dioxus::prelude::*;
 
 use rodio::{Decoder, OutputStream, Sink};
-use std::fs::File;
-use std::io::BufReader;
 
 use std::rc::Rc;
 
@@ -146,10 +145,13 @@ fn App() -> Element {
                             let sink = Sink::try_new(&handle).expect("Failed to create sink");
 
                             // Open your audio file
-                            let file =
-                                File::open("assets/beeping.mp3").expect("Error opening file");
-                            let source =
-                                Decoder::new(BufReader::new(file)).expect("Error decoding audio");
+                            let file_bytes = include_bytes!("../assets/beeping.mp3");
+
+                            // wrap bytes in a Cursor so it implements Read + Seek
+                            let cursor = Cursor::new(file_bytes.as_ref());
+
+                            // decode to a rodio source
+                            let source = Decoder::new(cursor).expect("Error decoding audio");
                             sink.set_volume(1.0);
 
                             // Play it
